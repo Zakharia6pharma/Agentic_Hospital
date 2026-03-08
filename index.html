@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="HUG-Agentic-OS — Plateforme de gestion d'agents IA pour les Hôpitaux Universitaires de Genève">
+    <title>HUG-Agentic-OS — Digital Twin & Agent Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles/main.css">
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.162.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.162.0/examples/jsm/"
+        }
+      }
+    </script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="login-hero">
+                    <div class="login-logo-glow"></div>
+                    <div class="login-logo">
+                        <span class="logo-icon">🏥</span>
+                        <h1>HUG-Agentic-OS</h1>
+                        <p class="login-subtitle">Plateforme de Gestion d'Agents IA</p>
+                        <p class="login-description">Hôpitaux Universitaires de Genève</p>
+                    </div>
+                </div>
+                <div class="login-form-section">
+                    <h2>Connexion</h2>
+                    <p class="login-hint">Sélectionnez votre profil pour accéder au système</p>
+                    <div class="login-filters">
+                        <select id="login-service-filter" class="select-input">
+                            <option value="">Tous les services</option>
+                        </select>
+                        <select id="login-role-filter" class="select-input">
+                            <option value="">Tous les rôles</option>
+                        </select>
+                    </div>
+                    <div id="employee-list" class="employee-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="main-app" class="screen">
+            <nav id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <span class="sidebar-logo">🏥</span>
+                    <span class="sidebar-title">HUG-OS</span>
+                </div>
+                <div class="sidebar-nav">
+                    <button class="nav-btn active" data-page="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-label">Dashboard</span>
+                    </button>
+                    <button class="nav-btn" data-page="agents">
+                        <span class="nav-icon">🤖</span>
+                        <span class="nav-label">Agents</span>
+                    </button>
+                    <button class="nav-btn" data-page="hospital3d">
+                        <span class="nav-icon">🏗️</span>
+                        <span class="nav-label">Hôpital 3D</span>
+                    </button>
+                    <button class="nav-btn" data-page="pharmacy">
+                        <span class="nav-icon">💊</span>
+                        <span class="nav-label">Pharmacie IA</span>
+                    </button>
+                    <button class="nav-btn" data-page="leaderboard">
+                        <span class="nav-icon">🏆</span>
+                        <span class="nav-label">Classement</span>
+                    </button>
+                    <button class="nav-btn" data-page="colloquium">
+                        <span class="nav-icon">📋</span>
+                        <span class="nav-label">Colloque</span>
+                    </button>
+                </div>
+                <div class="sidebar-footer">
+                    <div class="sidebar-user" id="sidebar-user">
+                        <div class="sidebar-user-avatar" id="sidebar-avatar">👤</div>
+                        <div class="sidebar-user-info">
+                            <span class="sidebar-user-name" id="sidebar-username">—</span>
+                            <span class="sidebar-user-role" id="sidebar-userrole">—</span>
+                        </div>
+                    </div>
+                    <button class="nav-btn logout-btn" id="logout-btn">
+                        <span class="nav-icon">🚪</span>
+                        <span class="nav-label">Déconnexion</span>
+                    </button>
+                </div>
+            </nav>
+
+            <main id="content" class="content">
+                <!-- Notification bar -->
+                <div id="notification-bar" class="notification-bar hidden">
+                    <span id="notification-text"></span>
+                    <button id="notification-close" class="notification-close">✕</button>
+                </div>
+
+                <!-- Pages injected here -->
+                <div id="page-container"></div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
